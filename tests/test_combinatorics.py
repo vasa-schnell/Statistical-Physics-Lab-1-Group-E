@@ -1,5 +1,6 @@
 
 import math
+import sys
 
 import numpy as np
 
@@ -60,4 +61,6 @@ def test_log_omega_error_bound_covers_real_error():
 def test_float_overflow_N():
     n = comb.float_overflow_N()
     assert np.isfinite(float(math.comb(n, n // 2)))
-    assert math.comb(n + 2, (n + 2) // 2) > np.finfo(float).max
+    # Compare with a Python float: int-vs-float comparison is exact and never
+    # converts the huge int (NumPy 2 scalars would raise OverflowError)
+    assert math.comb(n + 2, (n + 2) // 2) > sys.float_info.max
