@@ -178,6 +178,18 @@ integers.
   report), figures regenerated, notebook moved to `notebooks/` and rewritten
   to use the current `src/` functions, `.gitignore`, this file.
 
+### 7. Test failure with NumPy 2
+- **Who:** Elena Valenzuela
+- **Found by:** running `pytest` in the `statphys_lab1` environment
+  (NumPy 2.4): 17 passed, 1 failed.
+- **Problem:** `test_float_overflow_N`, written by the AI in item 5, compared
+  a huge Python integer with `np.finfo(float).max`. NumPy 2 tries to convert
+  the integer to a float and raises `OverflowError`. The AI had only run the
+  tests with an older NumPy, where the comparison worked.
+- **Resolution:** compare with `sys.float_info.max`, a plain Python float,
+  so the comparison is exact. 18 tests pass again, and `main.py` was re-run
+  in the environment with the same results.
+
 ---
 
 
